@@ -85,6 +85,13 @@ def show_menu() -> None:
     print("  ╚══════════════════════════════════════╝" + Style.RESET_ALL)
 
 
+def _resolve_output(input_path: str, output_path: str) -> str:
+    if not os.path.isabs(output_path):
+        input_dir = os.path.dirname(os.path.abspath(input_path))
+        output_path = os.path.join(input_dir, output_path)
+    return output_path
+
+
 def handle_encrypt() -> None:
     print(Fore.BLUE + "\n  ── Encrypt File ──" + Style.RESET_ALL)
     input_file = input(Fore.WHITE + "  [>] File to encrypt: " + Style.RESET_ALL).strip()
@@ -93,6 +100,8 @@ def handle_encrypt() -> None:
     if not input_file or not output_file:
         print(Fore.RED + "  [!] Both filenames are required" + Style.RESET_ALL)
         return
+
+    output_file = _resolve_output(input_file, output_file)
 
     print(Fore.YELLOW + "  [+] Encrypting..." + Style.RESET_ALL)
     if encrypt_file(input_file, output_file):
@@ -109,6 +118,8 @@ def handle_decrypt() -> None:
     if not input_file or not output_file:
         print(Fore.RED + "  [!] Both filenames are required" + Style.RESET_ALL)
         return
+
+    output_file = _resolve_output(input_file, output_file)
 
     print(Fore.YELLOW + "  [+] Decrypting..." + Style.RESET_ALL)
     if decrypt_file(input_file, output_file):
