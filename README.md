@@ -37,7 +37,7 @@
 git clone https://github.com/officialsycronix/ENCRYPTIFY.git
 
 # Move into Encryptify directory
-cd Encryptify
+cd ENCRYPTIFY
 
 # Install dependencies
 pip install -r requirements.txt
