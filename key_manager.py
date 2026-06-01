@@ -1,10 +1,12 @@
 import os
+from pathlib import Path
 import logging
 from cryptography.fernet import Fernet
 
 logger = logging.getLogger(__name__)
 
-KEY_FILE = "key.key"
+KEY_DIR = Path(__file__).parent.resolve()
+KEY_FILE = str(KEY_DIR / "key.key")
 
 
 def generate_key() -> bytes:

@@ -1,6 +1,7 @@
 import os
 import sys
 import shutil
+from pathlib import Path
 import logging
 from colorama import init, Fore, Style
 
@@ -14,14 +15,16 @@ __version__ = "1.0.0"
 __author__ = "SYCRONIX"
 __project__ = "ENCRYPTIFY"
 
-BANNER_PATH = os.path.join("assets", "banner.txt")
+BASE_DIR = Path(__file__).parent.resolve()
+BANNER_PATH = BASE_DIR / "assets" / "banner.txt"
+LOG_PATH = BASE_DIR / "encryptify.log"
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     datefmt="%H:%M:%S",
     handlers=[
-        logging.FileHandler("encryptify.log"),
+        logging.FileHandler(LOG_PATH),
         logging.StreamHandler(sys.stdout),
     ],
 )
