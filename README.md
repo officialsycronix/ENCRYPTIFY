@@ -32,7 +32,11 @@
 ### Setup
 
 ```bash
+
 # Clone or download the project
+git clone https://github.com/officialsycronix/ENCRYPTIFY.git
+
+# Move into Encryptify directory
 cd Encryptify
 
 # Install dependencies
